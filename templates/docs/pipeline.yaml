@@ -1,0 +1,14 @@
+# pipeline 的机器可读形式（人读渲染出来的图，机器读这个文件来做影响分析）
+# 渲染：python tools/pipeline.py render docs/pipeline.example.yaml
+# 影响：python tools/pipeline.py impact docs/pipeline.example.yaml D2
+nodes:
+  - id: D
+    name: 数据
+    status: doing
+    children:
+      - {id: D1, name: 正演, status: done}
+      - {id: D2, name: 加噪, status: doing, after: [D1]}
+      - {id: D3, name: 野外缺陷, status: todo, after: [D2]}
+  - {id: T, name: 训练, status: todo, after: [D]}
+  - {id: E, name: 评测, status: todo, after: [T]}
+  - {id: P, name: 论文, status: todo, after: [E]}

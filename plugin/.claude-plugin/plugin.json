@@ -1,0 +1,7 @@
+{
+  "name": "research-kit",
+  "version": "3.0.0",
+  "description": "提纲驱动、以图为证的 AI 科研协作：研究循环、改动影响报告、证据包、任务卡等 skills，/status /diagnose /card /packet /wrapup 命令，以及拦截 push / git add -A / 删数据的钩子",
+  "author": {"name": "zzzzswh"},
+  "homepage": "https://github.com/zzzzswh/research-agent-kit"
+}

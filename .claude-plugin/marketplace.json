@@ -1,0 +1,12 @@
+{
+  "name": "research-agent-kit",
+  "owner": {"name": "zzzzswh"},
+  "plugins": [
+    {
+      "name": "research-kit",
+      "source": "./plugin",
+      "description": "提纲驱动、以图为证的 AI 科研协作框架（skills + 命令 + 钩子）",
+      "version": "3.0.0"
+    }
+  ]
+}
