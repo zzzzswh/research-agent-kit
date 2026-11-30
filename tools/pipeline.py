@@ -18,8 +18,16 @@ STATUSES = ("todo", "doing", "done", "blocked")
 
 
 def load(path) -> dict:
-    import yaml
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {"nodes": []}
+    """读 YAML（需要 PyYAML）；文件后缀是 .json 时按 JSON 读，不需要额外依赖。"""
+    text = Path(path).read_text(encoding="utf-8")
+    if str(path).endswith(".json"):
+        import json
+        return json.loads(text) or {"nodes": []}
+    try:
+        import yaml
+    except ImportError:
+        raise SystemExit("读 YAML 需要 PyYAML：pip install pyyaml（或者把 pipeline 写成 .json）")
+    return yaml.safe_load(text) or {"nodes": []}
 
 
 def flatten(p: dict) -> list[dict]:

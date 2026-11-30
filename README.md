@@ -35,6 +35,10 @@ bash ~/research-agent-kit/install.sh <项目目录> --init                 # 新
 
 **可选**：项目里建 `.rak/gpus`（如 `0,1`）让钩子强制只用这些卡；`.rak/protect` 一行一个受保护目录（默认 `runs real data`）；`.rak/off` 临时关掉钩子。
 
+## 依赖
+
+Python ≥ 3.10；`tools/pipeline.py` 读 YAML 时需要 PyYAML（`pip install pyyaml`），也可以把 pipeline 写成 `.json`。
+
 ## 一天怎么用
 
 1. 开工：`/status`，看各条线卡在哪。

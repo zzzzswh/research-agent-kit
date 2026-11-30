@@ -47,6 +47,14 @@ def write(text: str) -> Path:
     return fp
 
 
+try:
+    import yaml  # noqa: F401
+    HAS_YAML = True
+except ImportError:
+    HAS_YAML = False
+
+
+@unittest.skipUnless(HAS_YAML, "需要 PyYAML：pip install pyyaml")
 class TestPipeline(unittest.TestCase):
     def setUp(self):
         self.p = P.load(write(EXAMPLE))
@@ -120,6 +128,17 @@ nodes:
         self.assertIn("flowchart LR", r.stdout)
         bad = write("nodes:\n  - {id: A, name: a, status: oops}\n")
         self.assertEqual(run("validate", str(bad)).returncode, 1)
+
+
+class TestJson(unittest.TestCase):
+    def test_json_without_yaml(self):
+        import json as J
+        d = Path(tempfile.mkdtemp()) / "p.json"
+        d.write_text(J.dumps({"nodes": [{"id": "A", "name": "a", "status": "done"},
+                                        {"id": "B", "name": "b", "status": "todo", "after": ["A"]}]}))
+        p = P.load(d)
+        self.assertEqual(P.validate(p), [])
+        self.assertEqual(P.downstream(p, "A"), ["B"])
 
 
 if __name__ == "__main__":
